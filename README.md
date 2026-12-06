@@ -59,27 +59,40 @@ Plataforma web **mobile-first** e acessível criada para eliminar o **gargalo de
 | `npm run start` | Executa o build de produção localmente |
 | `npm run lint` | Executa o ESLint nas regras do Next.js e TypeScript |
 | `npm run typecheck` | Valida a tipagem TypeScript (`tsc --noEmit`) |
+| `npm test` | Executa a suíte de testes automatizados (Vitest) |
+
+---
+
+## Documentação Complementar
+
+- [Briefing Técnico e Arquitetura (`docs/BRIEFING.md`)](./docs/BRIEFING.md)
+- [Contrato Oficial da API (`docs/api.md`)](./docs/api.md)
+- [Guia de Deploy — Supabase, Resend e Vercel (`docs/DEPLOY.md`)](./docs/DEPLOY.md)
+- [Banco de Dados e Migrations (`supabase/README.md`)](./supabase/README.md)
 
 ---
 
 ## Estrutura de Pastas
 
 ```text
-├── docs/                  # Documentação técnica (BRIEFING.md, futuro api.md e guia de deploy)
-├── public/icons/          # Ícones estáticos e futuros assets do PWA
-├── supabase/migrations/   # Migrations SQL (8 tabelas + RLS) e seeds (Etapa 2)
+├── docs/                  # Documentação técnica (BRIEFING.md, api.md e DEPLOY.md)
+├── public/                # manifest.webmanifest e ícones leves do PWA
+├── supabase/              # Migrations SQL (8 tabelas + RLS), seed.sql e guia
+├── tests/                 # Testes automatizados Vitest (RN01, RN02, RN03, Zod e RBAC)
 └── src/
     ├── app/               # Páginas (App Router) e Route Handlers em src/app/api/
     ├── components/
     │   ├── ui/            # Componentes base do shadcn/ui
-    │   └── layout/        # Componentes estruturais compartilhados (Header, acessibilidade)
+    │   └── layout/        # Barra de acessibilidade, Navbar RBAC e rodapé
     ├── lib/
-    │   ├── supabase/      # Clientes Supabase SSR (browser, server e middleware)
-    │   ├── notifications/ # Serviço de notificações (Resend na Etapa 3)
-    │   ├── validations/   # Schemas Zod compartilhados (Etapa 3)
+    │   ├── auth/          # RBAC no servidor (requireAuth, requireOng, requireVoluntario)
+    │   ├── business/      # Regras RN02 (SLA 7 dias úteis) e RN03 (bloqueio automático)
+    │   ├── supabase/      # Clientes Supabase SSR (browser, server, admin e middleware)
+    │   ├── notifications/ # Serviço de notificações (Resend + fallback local seguro)
+    │   ├── validations/   # Schemas Zod compartilhados
     │   └── utils.ts       # Utilitário cn()
     ├── types/             # Tipos TypeScript de domínio e banco
-    └── middleware.ts      # Atualização de sessão Supabase Auth (e futuro RBAC)
+    └── middleware.ts      # Atualização de sessão Supabase Auth e proteção RBAC de rotas
 ```
 
 ---
@@ -109,7 +122,8 @@ git checkout -b feature/minha-tarefa
 git add .
 git commit -m "feat(vagas): adiciona formulário de publicação de vaga"
 
-# 4. Antes de abrir PR, valide lint, tipagem e build
+# 4. Antes de abrir PR, valide testes, lint, tipagem e build
+npm test
 npm run lint
 npm run typecheck
 npm run build
@@ -135,10 +149,10 @@ Use prefixos objetivos:
 
 ---
 
-## Plano de Execução
+## Plano de Execução (MVP — Fase 1)
 
 - [x] **Etapa 1** — Estrutura do Repositório e Setup Base
-- [ ] **Etapa 2** — Banco de Dados (Supabase Migrations, RLS e Seeds)
-- [ ] **Etapa 3** — Contrato de API, Auth e Regras de Negócio (RN01, RN02, RN03 + Resend)
-- [ ] **Etapa 4** — Front-end Mobile-First e Acessível (PWA, Alto Contraste, Ajuste de Fonte)
-- [ ] **Etapa 5** — Testes, QA e Preparação para Deploy na Vercel
+- [x] **Etapa 2** — Banco de Dados (Supabase Migrations, RLS e Seeds)
+- [x] **Etapa 3** — Contrato de API, Auth e Regras de Negócio (RN01, RN02, RN03 + Resend)
+- [x] **Etapa 4** — Front-end Mobile-First e Acessível (PWA, Alto Contraste, Ajuste de Fonte)
+- [x] **Etapa 5** — Testes, QA e Preparação para Deploy na Vercel
