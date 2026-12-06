@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { AccessibilityBar } from "@/components/layout/accessibility-bar";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,7 +10,13 @@ export const metadata: Metadata = {
     template: "%s | Rede Conecta Voluntários",
   },
   description:
-    "Plataforma de conexão transparente entre ONGs e voluntários locais, com acompanhamento de candidaturas em tempo real.",
+    "Plataforma mobile-first e acessível que conecta ONGs e voluntários locais, com confirmação imediata e acompanhamento transparente de candidaturas.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Conecta Voluntários",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
@@ -23,14 +32,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen font-sans">
-        <a
-          href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-        >
-          Pular para o conteúdo principal
-        </a>
-        <div id="conteudo-principal">{children}</div>
+      <body className="flex min-h-screen flex-col font-sans">
+        <AccessibilityBar />
+        <Navbar />
+        <main id="conteudo-principal" className="flex-1" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
